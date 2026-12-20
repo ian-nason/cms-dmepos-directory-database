@@ -1,43 +1,43 @@
 {
+  "@type": "dcat:Dataset",
   "accessLevel": "public",
-  "landingPage": "https://data.cms.gov/provider-data/dataset/ct36-nrcq",
   "bureauCode": [
     "009:38"
-  ],
-  "issued": "2020-12-17",
-  "@type": "dcat:Dataset",
-  "modified": "2026-11-29",
-  "released": "2026-11-29",
-  "keyword": [
-    "Medical equipment",
-    "Supplies",
-    "Supplier"
   ],
   "contactPoint": {
     "@type": "vcard:Contact",
     "fn": "Supplier",
     "hasEmail": "mailto:PPL_datacatalog@cms.hhs.gov"
   },
-  "publisher": {
-    "@type": "org:Organization",
-    "name": "data.medicare.gov"
-  },
-  "identifier": "ct36-nrcq",
   "description": "A list of Suppliers that indicates the supplies carried at that location and the supplier's Medicare participation status.",
-  "title": "Medical Equipment Suppliers",
-  "programCode": [
-    "009:000"
-  ],
   "distribution": [
     {
       "@type": "dcat:Distribution",
-      "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1795911317/Medical-Equipment-Suppliers.csv",
+      "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1797725729/Medical-Equipment-Suppliers.csv",
       "mediaType": "text/csv",
       "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/supplier/Supplier_Directory_Data_Dictionary.pdf",
       "describedByType": "application/pdf"
     }
   ],
+  "identifier": "ct36-nrcq",
+  "issued": "2020-12-17",
+  "keyword": [
+    "Medical equipment",
+    "Supplies",
+    "Supplier"
+  ],
+  "landingPage": "https://data.cms.gov/provider-data/dataset/ct36-nrcq",
+  "modified": "2026-12-20",
+  "programCode": [
+    "009:000"
+  ],
+  "publisher": {
+    "@type": "org:Organization",
+    "name": "data.medicare.gov"
+  },
+  "released": "2026-12-20",
   "theme": [
     "Supplier directory"
-  ]
+  ],
+  "title": "Medical Equipment Suppliers"
 }
