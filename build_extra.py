@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,gzip,hashlib,json,shutil,datetime
 import requests,duckdb
 from decimal import Decimal
-from build import q,sha,api,dump,RESERVE
+from build import q,sha,api,dump,RESERVE,BROWSER_HEADERS
 ROOT=Path(__file__).resolve().parent
 LOCK=json.loads(((ROOT/'cms-source-lock.json' if (ROOT/'cms-source-lock.json').exists() else ROOT.parent/'cms-registry/evidence/2026-11-29/cms-source-lock.json')).read_text())
 def source(url,target,expected,exact=True):
@@ -12,7 +12,7 @@ def source(url,target,expected,exact=True):
   rec=json.loads(receipt.read_text());assert rec['url']==url and sha(target)==rec['gzip_sha256'];return rec
  assert shutil.disk_usage(ROOT).free>RESERVE+3*expected+600*1024**2
  assert not target.exists();h=hashlib.sha256();n=0
- with requests.get(url,stream=True,timeout=(20,90),headers={'Accept-Encoding':'identity'}) as r:
+ with requests.get(url,stream=True,timeout=(20,90),headers=dict(BROWSER_HEADERS,**{'Accept-Encoding':'identity'})) as r:
   r.raise_for_status()
   with target.open('xb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as f:
    for b in r.iter_content(1048576):

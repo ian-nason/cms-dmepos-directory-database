@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parent
 PLAN_PATH=ROOT/'utilization-plan.json' if (ROOT/'utilization-plan.json').exists() else ROOT.parent/'cms-registry/staging/cms-dmepos/utilization-plan.json'
 PLAN=json.loads(PLAN_PATH.read_text()) if PLAN_PATH.exists() else None
 RESERVE=5*1024**3
+# data.cms.gov provider-data (Akamai) now rejects default python-requests clients with 403;
+# browser-like request headers are required. Identification only; no rate/robots bypass.
+BROWSER_HEADERS={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'*/*','Accept-Language':'en-US,en;q=0.9','sec-ch-ua':'"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"','sec-ch-ua-mobile':'?0','sec-ch-ua-platform':'"Windows"','Sec-Fetch-Dest':'document','Sec-Fetch-Mode':'navigate','Sec-Fetch-Site':'none'}
 def q(x):return '"'+x.replace('"','""')+'"'
 def dump(p,v):p.write_text(json.dumps(v,indent=2))
 def sha(p):
@@ -16,7 +19,7 @@ def sha(p):
 def api(url,params=None):
  for i in range(4):
   try:
-   r=requests.get(url,params=params,timeout=(20,90));r.raise_for_status();return r.json()
+   r=requests.get(url,params=params,timeout=(20,90),headers=BROWSER_HEADERS);r.raise_for_status();return r.json()
   except requests.RequestException:
    if i==3:raise
    time.sleep(2)

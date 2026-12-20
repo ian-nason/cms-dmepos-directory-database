@@ -1,0 +1,31 @@
+repo: Nason/cms-dmepos-directory-database
+file: cms-dmepos-directory.duckdb
+pretty_name: CMS DMEPOS Supplier Directory
+license: other
+license_name: us-government-works-cms-notices
+license_link: https://www.usa.gov/government-works
+tags: [medicare, cms, dmepos, suppliers, directory]
+size_category: 10K<n<100K
+intro: |
+  Complete current CMS Medical Equipment Suppliers CSV snapshot retrieved 2026-12-20; 56,628
+  public business records. No historical directory claim.
+
+  provider_id is the CMS source identifier, not an assumed NPI. One record can list multiple
+  specialties, provider types, and supplies. Source spelling acceptsassignement and all
+  pipe-separated values are preserved. Directory inclusion does not establish coverage of a
+  particular item or an individual payment. Addresses and telephone numbers are public business
+  data.
+
+  [Official CMS source](https://data.cms.gov/provider-data/dataset/ct36-nrcq). Source-lock records
+  immutable raw/compressed checksums, source URLs and retrieved metadata. The complete source file
+  is retained under sources/. Every ingested cell was compared with independent Python CSV parsing.
+  CMS API counts and three middle-file records were independently checked. Metadata tables are
+  excluded from catalog counts.
+quick_start_sql: |
+  SELECT provider_id, businessname, practicestate
+  FROM db.supplier_directory
+  LIMIT 5;
+footer: |
+  Preserve CMS attribution and any third-party notices; no blanket CC0 claim. No restricted claims
+  or employer data are included. Build pipeline and documentation:
+  https://github.com/ian-nason/cms-dmepos-directory-database

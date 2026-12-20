@@ -1,6 +1,6 @@
 # CMS DMEPOS Supplier Directory
 
-Complete current CMS Medical Equipment Suppliers CSV snapshot retrieved 2026-11-29; 56,755 public business records. No historical directory claim.
+Complete current CMS Medical Equipment Suppliers CSV snapshot retrieved 2026-12-20; 56,628 public business records. No historical directory claim.
 
 provider_id is the CMS source identifier, not an assumed NPI. One record can list multiple specialties, provider types, and supplies. Source spelling acceptsassignement and all pipe-separated values are preserved. Directory inclusion does not establish coverage of a particular item or an individual payment. Addresses and telephone numbers are public business data.
 
@@ -29,7 +29,7 @@ tryCatch({
 
 Public-client verification is recorded separately at publication. Small results can still require remote scans; DuckDB memory bounds do not bound all process memory. Preserve CMS attribution and any third-party notices; no blanket CC0 claim. No restricted claims or employer data are included. Other CMS families are separately scoped in the registry and BACKLOG.json.
 
-Immutable release: https://huggingface.co/datasets/Nason/cms-dmepos-directory-database/tree/9d92808fbf3e3f0757d1d5e7a45b73c09a243604
+Immutable release: https://huggingface.co/datasets/Nason/cms-dmepos-directory-database/tree/9ec445954e2f7725f0fbbde0c6834cf072d35086 (previous release: https://huggingface.co/datasets/Nason/cms-dmepos-directory-database/tree/9d92808fbf3e3f0757d1d5e7a45b73c09a243604)
 
 
 ### Standalone source checkout

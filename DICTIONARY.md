@@ -1,6 +1,6 @@
 # CMS DMEPOS Supplier Directory
 
-Complete current CMS Medical Equipment Suppliers CSV snapshot retrieved 2026-11-29; 56,755 public business records. No historical directory claim.
+Complete current CMS Medical Equipment Suppliers CSV snapshot retrieved 2026-12-20; 56,628 public business records. No historical directory claim.
 
 All source fields are VARCHAR. Exact source spelling, identifiers, blanks, suppression descriptors and precision are preserved. See source metadata and official dictionaries; no undocumented numeric coercion.
 
